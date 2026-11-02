@@ -1,0 +1,64 @@
+# Schedule Manager
+
+A web application designed to make scheduling events with groups easier by comparing everyone's availability and highlighting the best possible meeting times!
+
+## Goal
+
+Finding a time when everyone in a group is available can be frustrating, especially when people have different class and work schedules. This tool aims to simplify this process by letting people share their availability through a shared calendar and automatically finding the times that work best for the group, with scored rankings from most convinent to less convinent ones that could still work.
+
+## MVP Features
+
+The initial version of the application will include:
+
+- Creating scheduling groups with shareable invitation links
+- Joining groups without requiring an account
+- An interactive calendar for selecting available time slots
+- Submitting and updating individual availability
+- Backend logic to compare participants' availability
+- A color-coded calendar showing the best times for the group
+
+The goal is to create a simple and usable scheduling tool that aids the problem.
+
+## Tech Stack
+
+**Frontend**
+- TypeScript
+- React
+- Vite
+- Tailwind CSS
+- date-fns
+
+**Backend**
+- Node.js
+- Express
+- TypeScript
+
+**Data Storage**
+- Temporary in-memory storage for the initial implementation
+- MongoDB and Mongoose if time allows
+
+**Development**
+- Git and GitHub for version control
+
+## Development Plan
+
+1. Initialize the repository and project structure
+2. Build the homepage and group creation/joining forms
+3. Implement backend endpoints for groups and invitations
+4. Connect the frontend and backend
+5. Build the availability calendar
+6. Implement availability submissions
+7. Add availability comparison and scoring logic
+8. Display results using a color-coded calendar
+9. Test, optimize, and improve responsiveness
+10. If time, add MongoDB
+
+## Future
+
+Features that could be added after the MVP is ready:
+
+- Google Calendar and Outlook integration
+- Automatic time zone conversions
+- Email reminders and notifications
+- Recurring availability schedules
+- Groups and optional user accounts
