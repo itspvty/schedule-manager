@@ -2,6 +2,17 @@
 
 A web application designed to make scheduling events with groups easier by comparing everyone's availability and highlighting the best possible meeting times!
 
+## Run locally
+
+Install Node.js 24 or newer with npm. Open a terminal in the repository root and run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`). The starter page shows “Server connected.” when it receives a reply from Express. Press Ctrl+C in the terminal to stop both servers.
+
 ## Goal
 
 Finding a time when everyone in a group is available can be frustrating, especially when people have different class and work schedules. This tool aims to simplify this process by letting people share their availability through a shared calendar and automatically finding the times that work best for the group, with scored rankings from most convinent to less convinent ones that could still work.
