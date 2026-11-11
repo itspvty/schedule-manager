@@ -11,7 +11,9 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`). The starter page shows “Server connected.” when it receives a reply from Express. Press Ctrl+C in the terminal to stop both servers.
+Open the local URL printed by Vite (usually `http://localhost:5173`). Create a group with a name and a start date. Open its invite link in another browser, or enter its code on the homepage. Groups are kept in memory until the backend restarts. Press Ctrl+C in the terminal to stop both servers.
+
+To share across devices on the same Wi-Fi, run `node backend/server.ts` and `npx vite --host` in separate terminals instead of `npm run dev`. Open Vite's Network URL before creating the group so the invite link uses your computer's network address.
 
 ## Goal
 
