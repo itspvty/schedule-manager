@@ -15,6 +15,8 @@ Open the local URL printed by Vite (usually `http://localhost:5173`). Create a g
 
 To share across devices on the same Wi-Fi, run `node backend/server.ts` and `npx vite --host` in separate terminals instead of `npm run dev`. Open Vite's Network URL before creating the group so the invite link uses your computer's network address.
 
+I made it so every group has three days of one-hour slots from 9 AM to 6 PM. Just enter your name, check the hours you can meet, and then save. Reopen the link to edit your response. Saving with no hours checked implies none of the times work for you.
+
 ## Goal
 
 Finding a time when everyone in a group is available can be frustrating, especially when people have different class and work schedules. This tool aims to simplify this process by letting people share their availability through a shared calendar and automatically finding the times that work best for the group, with scored rankings from most convinent to less convinent ones that could still work.

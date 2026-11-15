@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import AvailabilityForm, { type Reply } from "./AvailabilityForm";
 
-type Group = { name: string; startDate: string };
+type Group = { name: string; startDate: string; calendar: string[][]; reply: Reply | null };
 
 export default function GroupPage({ code }: { code: string }) {
   const [group, setGroup] = useState<Group | null>(null);
@@ -13,7 +14,9 @@ export default function GroupPage({ code }: { code: string }) {
         return;
       }
       try {
-        const response = await fetch("/api/groups/" + code);
+        const response = await fetch("/api/groups/" + code, {
+          headers: { "X-Edit-Token": localStorage.getItem("edit-" + code) || "" }
+        });
         if (response.status === 404) {
           setError(await response.text());
           return;
@@ -37,6 +40,7 @@ export default function GroupPage({ code }: { code: string }) {
           <p>Start date: {group.startDate}</p>
           <p>Invite code: {code}</p>
           <p>Invite link: <a href={inviteLink}>{inviteLink}</a></p>
+          <AvailabilityForm code={code} calendar={group.calendar} reply={group.reply} />
         </>
       ) : <p>{error || "Loading group..."}</p>}
     </main>
