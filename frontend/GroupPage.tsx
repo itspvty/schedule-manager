@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import AvailabilityForm, { type Reply } from "./AvailabilityForm";
+import type { Results } from "./AvailabilityCalendar";
 
-type Group = { name: string; startDate: string; calendar: string[][]; reply: Reply | null };
+type Group = { name: string; startDate: string; calendar: string[][]; reply: Reply | null; results: Results };
 
 export default function GroupPage({ code }: { code: string }) {
   const [group, setGroup] = useState<Group | null>(null);
@@ -40,7 +41,7 @@ export default function GroupPage({ code }: { code: string }) {
           <p>Start date: {group.startDate}</p>
           <p>Invite code: {code}</p>
           <p>Invite link: <a href={inviteLink}>{inviteLink}</a></p>
-          <AvailabilityForm code={code} calendar={group.calendar} reply={group.reply} />
+          <AvailabilityForm code={code} calendar={group.calendar} reply={group.reply} results={group.results} />
         </>
       ) : <p>{error || "Loading group..."}</p>}
     </main>

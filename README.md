@@ -17,6 +17,8 @@ To share across devices on the same Wi-Fi, run `node backend/server.ts` and `npx
 
 I made it so every group has three days of one-hour slots from 9 AM to 6 PM. Just enter your name, check the hours you can meet, and then save. Reopen the link to edit your response. Saving with no hours checked implies none of the times work for you.
 
+EXAMPLE: If person A picks 2 PM and 3 PM and person B picks just 3 PM on the same day, the calendar shows `1/2` at 2 PM and `2/2` at 3 PM. Both people can make 3 PM, so it would be green in this case.
+
 ## Goal
 
 Finding a time when everyone in a group is available can be frustrating, especially when people have different class and work schedules. This tool aims to simplify this process by letting people share their availability through a shared calendar and automatically finding the times that work best for the group, with scored rankings from most convinent to less convinent ones that could still work.

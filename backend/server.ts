@@ -22,6 +22,15 @@ function makeCalendar(startDate: string) {
   });
 }
 
+function scoreGroup(group: Group) {
+  const counts: Record<string, number> = {};
+  for (const slot of group.calendar.flat()) counts[slot] = 0;
+  for (const reply of group.replies.values()) {
+    for (const slot of reply.slots) counts[slot]++;
+  }
+  return { counts, total: group.replies.size, best: Math.max(...Object.values(counts)) };
+}
+
 app.get("/api/health", (_req, res) => {
   res.type("text").send("Server connected.");
 });
@@ -51,7 +60,10 @@ app.get("/api/groups/:code", (req, res) => {
   if (!group) return res.status(404).send("Group not found. Check your invite code.");
   const reply = group.replies.get(req.get("X-Edit-Token") || "");
   res.set("Cache-Control", "no-store");
-  res.json({ name: group.name, startDate: group.startDate, calendar: group.calendar, reply: reply || null });
+  res.json({
+    name: group.name, startDate: group.startDate, calendar: group.calendar,
+    reply: reply || null, results: scoreGroup(group)
+  });
 });
 
 app.put("/api/groups/:code/availability", (req, res) => {
@@ -67,7 +79,7 @@ app.put("/api/groups/:code/availability", (req, res) => {
   }
   // use a token to distinguish people with same name (happened in test lol)
   group.replies.set(token, { name: name.trim(), slots: [...new Set<string>(slots)] });
-  res.sendStatus(204);
+  res.json(scoreGroup(group));
 });
 
 app.listen(3001, "127.0.0.1");

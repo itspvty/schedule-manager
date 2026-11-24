@@ -8,3 +8,15 @@
 .days label {
   display: block;
 }
+
+.days .full {
+  background: #ccebd4;
+}
+
+.days .partial {
+  background: #ffedb5;
+}
+
+.days .best {
+  font-weight: bold;
+}

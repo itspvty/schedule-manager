@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from "react";
-import { format, parseISO } from "date-fns";
-import "./calendar.css";
+import AvailabilityCalendar, { type Results } from "./AvailabilityCalendar";
 
 export type Reply = { name: string; slots: string[] };
-type Props = { code: string; calendar: string[][]; reply: Reply | null };
+type Props = { code: string; calendar: string[][]; reply: Reply | null; results: Results };
 
-export default function AvailabilityForm({ code, calendar, reply }: Props) {
+export default function AvailabilityForm({ code, calendar, reply, results: initialResults }: Props) {
   const [name, setName] = useState(reply?.name || "");
   const [slots, setSlots] = useState<string[]>(reply?.slots || []);
+  const [results, setResults] = useState(initialResults);
   const [message, setMessage] = useState("");
   const saving = message === "Saving...";
 
@@ -34,8 +34,12 @@ export default function AvailabilityForm({ code, calendar, reply }: Props) {
         headers: { "Content-Type": "application/json", "X-Edit-Token": token },
         body: JSON.stringify({ name, slots })
       });
-      if (response.ok) setMessage("Availability saved.");
-      else setMessage((await response.text()) || "Could not save your availability.");
+      if (response.ok) {
+        setResults(await response.json());
+        setMessage("Availability saved.");
+      } else {
+        setMessage((await response.text()) || "Could not save your availability.");
+      }
     } catch {
       setMessage("Could not save your availability.");
     }
@@ -43,22 +47,10 @@ export default function AvailabilityForm({ code, calendar, reply }: Props) {
 
   return (
     <form onSubmit={save} onChange={() => setMessage("")}>
-      <h2>Your availability</h2>
+      <h2>Availability</h2>
       <label>Your name <input required value={name} disabled={saving} onChange={e => setName(e.target.value)} /></label>
-      <p>Check the hours you can meet in your group's time zone. Leave all hours blank if none work.</p>
-      <div className="days">
-        {calendar.map(day => (
-          <fieldset key={day[0]} disabled={saving}>
-            <legend>{format(parseISO(day[0]), "EEE, MMM d")}</legend>
-            {day.map(slot => (
-              <label key={slot}>
-                <input type="checkbox" checked={slots.includes(slot)} onChange={() => toggle(slot)} />
-                {format(parseISO(slot), "h a")}
-              </label>
-            ))}
-          </fieldset>
-        ))}
-      </div>
+      <p>Check the hours you can meet in your group's time zone (make sure everybody knows which timezone you are using!). Leave all hours blank if none work.</p>
+      <AvailabilityCalendar calendar={calendar} results={results} slots={slots} toggle={toggle} saving={saving} />
       <button disabled={saving}>Save availability</button>
       <p role="status">{message}</p>
     </form>
