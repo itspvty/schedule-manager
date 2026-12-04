@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import AvailabilityForm, { type Reply } from "./AvailabilityForm";
 import type { Results } from "./AvailabilityCalendar";
 
-type Group = { name: string; startDate: string; calendar: string[][]; reply: Reply | null; results: Results };
+type Group = { name: string; startDate: string; timeZone: string; calendar: string[][]; reply: Reply | null; results: Results };
 
 export default function GroupPage({ code }: { code: string }) {
   const [group, setGroup] = useState<Group | null>(null);
@@ -38,7 +38,7 @@ export default function GroupPage({ code }: { code: string }) {
       {group ? (
         <>
           <h1>{group.name}</h1>
-          <p>Start date: {group.startDate}</p>
+          <p>Start date: {group.startDate} ({group.timeZone})</p>
           <p>Invite code: {code}</p>
           <p>Invite link: <a href={inviteLink}>{inviteLink}</a></p>
           <AvailabilityForm code={code} calendar={group.calendar} reply={group.reply} results={group.results} />

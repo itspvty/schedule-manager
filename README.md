@@ -17,6 +17,8 @@ To share across devices on the same Wi-Fi, run `node backend/server.ts` and `npx
 
 I made it so every group has three days of one-hour slots from 9 AM to 6 PM. Just enter your name, check the hours you can meet, and then save. Reopen the link to edit your response. Saving with no hours checked implies none of the times work for you.
 
+The 9 AM to 6 PM window uses the group creator's time zone. When you open an invite, the calendar shows each slot under your own local date and time.
+
 EXAMPLE: If person A picks 2 PM and 3 PM and person B picks just 3 PM on the same day, the calendar shows `1/2` at 2 PM and `2/2` at 3 PM. Both people can make 3 PM, so it would be green in this case.
 
 ## Goal
@@ -49,6 +51,7 @@ The goal is to create a simple and usable scheduling tool that aids the problem.
 - Node.js
 - Express
 - TypeScript
+- @date-fns/tz
 
 **Data Storage**
 - Temporary in-memory storage for the initial implementation
@@ -70,12 +73,10 @@ The goal is to create a simple and usable scheduling tool that aids the problem.
 9. Test, optimize, and improve responsiveness
 10. If time, add MongoDB
 
-## Future
+## Roadmap
 
-Features that could be added after the MVP is ready:
-
-- Google Calendar and Outlook integration
-- Automatic time zone conversions
-- Email reminders and notifications
-- Recurring availability schedules
-- Groups and optional user accounts
+- [ ] Google Calendar and Outlook integration
+- [x] Automatic time zone conversions
+- [ ] Email reminders and notifications
+- [ ] Recurring availability schedules
+- [ ] Groups and optional user accounts
