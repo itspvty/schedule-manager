@@ -4,6 +4,7 @@ import GroupPage from "./GroupPage";
 
 function Home() {
   const [error, setError] = useState("");
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   async function createGroup(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -12,7 +13,7 @@ function Home() {
       const response = await fetch("/api/groups", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.get("name"), startDate: form.get("startDate") })
+        body: JSON.stringify({ name: form.get("name"), startDate: form.get("startDate"), timeZone })
       });
       if (response.status === 400) {
         setError(await response.text());
@@ -32,7 +33,7 @@ function Home() {
       <h2>Create a group</h2>
       <form onSubmit={createGroup}>
         <p><label>Group name <input name="name" required /></label></p>
-        <p><label>Start date <input name="startDate" type="date" required /></label></p>
+        <p><label>Start date <input name="startDate" type="date" required /></label> ({timeZone})</p>
         <button>Create group</button>
         {error && <p role="alert">{error}</p>}
       </form>

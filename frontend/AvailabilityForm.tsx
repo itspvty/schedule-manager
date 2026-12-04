@@ -49,7 +49,7 @@ export default function AvailabilityForm({ code, calendar, reply, results: initi
     <form onSubmit={save} onChange={() => setMessage("")}>
       <h2>Availability</h2>
       <label>Your name <input required value={name} disabled={saving} onChange={e => setName(e.target.value)} /></label>
-      <p>Check the hours you can meet in your group's time zone (make sure everybody knows which timezone you are using!). Leave all hours blank if none work.</p>
+      <p>Check the hours you can meet in your time zone ({Intl.DateTimeFormat().resolvedOptions().timeZone}). Leave all hours blank if none work.</p>
       <AvailabilityCalendar calendar={calendar} results={results} slots={slots} toggle={toggle} saving={saving} />
       <button disabled={saving}>Save availability</button>
       <p role="status">{message}</p>

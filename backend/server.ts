@@ -1,11 +1,13 @@
 import express from "express";
 import { randomBytes } from "node:crypto";
-import { addDays, format, parseISO, setHours } from "date-fns";
+import { addDays, parseISO, setHours } from "date-fns";
+import { tz } from "@date-fns/tz";
 
 type Reply = { name: string; slots: string[] };
 type Group = {
   name: string;
   startDate: string;
+  timeZone: string;
   calendar: string[][];
   replies: Map<string, Reply>;
 };
@@ -14,11 +16,12 @@ const app = express();
 const groups = new Map<string, Group>();
 app.use(express.json());
 
-function makeCalendar(startDate: string) {
+function makeCalendar(startDate: string, timeZone: string) {
   const hours = [9, 10, 11, 12, 13, 14, 15, 16, 17];
+  const firstDay = parseISO(startDate, { in: tz(timeZone) });
   return [0, 1, 2].map(offset => {
-    const day = addDays(parseISO(startDate), offset);
-    return hours.map(hour => format(setHours(day, hour), "yyyy-MM-dd'T'HH:mm"));
+    const day = addDays(firstDay, offset);
+    return hours.map(hour => new Date(setHours(day, hour)).toISOString());
   });
 }
 
@@ -46,12 +49,19 @@ app.post("/api/groups", (req, res) => {
     return res.status(400).send("Choose a valid start date.");
   }
 
+  let timeZone: string;
+  try {
+    timeZone = new Intl.DateTimeFormat("en", { timeZone: req.body.timeZone }).resolvedOptions().timeZone;
+  } catch {
+    return res.status(400).send("Unknown time zone.");
+  }
+
   let code;
   do {
     code = randomBytes(3).toString("hex").toUpperCase();
   } while (groups.has(code));
 
-  groups.set(code, { name: name.trim(), startDate, calendar: makeCalendar(startDate), replies: new Map() });
+  groups.set(code, { name: name.trim(), startDate, timeZone, calendar: makeCalendar(startDate, timeZone), replies: new Map() });
   res.status(201).json({ code });
 });
 
@@ -61,7 +71,7 @@ app.get("/api/groups/:code", (req, res) => {
   const reply = group.replies.get(req.get("X-Edit-Token") || "");
   res.set("Cache-Control", "no-store");
   res.json({
-    name: group.name, startDate: group.startDate, calendar: group.calendar,
+    name: group.name, startDate: group.startDate, timeZone: group.timeZone, calendar: group.calendar,
     reply: reply || null, results: scoreGroup(group)
   });
 });
