@@ -74,4 +74,4 @@ EXAMPLE: If person A picks 2 PM and 3 PM and person B picks just 3 PM on the sam
 
 ## Demo
 
-Walkthrough video coming soon.
+[Schedule Manager video walkthrough](https://aries.pizza/public/purdue/cs19300/finalprojectvideo)
